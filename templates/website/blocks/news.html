@@ -1,0 +1,8 @@
+<div class="news-grid">
+  {% for n in news %}
+    <article class="news-card glass">
+      <h3><a href="{% url 'news_detail' n.slug %}">{{ n.title }}</a></h3>
+      <p>{{ n.excerpt }}</p><time>{{ n.published_at|date:'d/m/Y' }}</time>
+    </article>
+  {% endfor %}
+</div>

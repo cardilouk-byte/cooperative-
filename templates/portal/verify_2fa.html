@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card glass">
+  <h1>Verification en 2 etapes</h1>
+  <form method="post">{% csrf_token %}
+    <input name="otp" inputmode="numeric" pattern="[0-9]{6}" placeholder="Code a 6 chiffres" required>
+    <button class="btn btn-primary">Verifier</button>
+  </form>
+</div>
+{% endblock %}

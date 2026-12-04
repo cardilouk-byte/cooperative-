@@ -1,0 +1,5 @@
+<div class="cta glass"><h3>{{ block.title }}</h3><p>{{ block.subtitle }}</p>
+  {% for btn in block.content.buttons %}
+    <a class="btn btn-{{ btn.style|default:'accent' }}" href="{{ btn.url }}">{{ btn.label }}</a>
+  {% endfor %}
+</div>

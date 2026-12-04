@@ -1,0 +1,8 @@
+<div class="agencies-grid">
+  {% for a in agencies %}
+    <div class="agency-card glass"><h3>{{ a.name }}</h3><p>{{ a.address }}</p>
+      {% if a.phone %}<p>Tel: {{ a.phone }}</p>{% endif %}
+      {% if a.latitude and a.longitude %}<small>{{ a.latitude }}, {{ a.longitude }}</small>{% endif %}
+    </div>
+  {% endfor %}
+</div>

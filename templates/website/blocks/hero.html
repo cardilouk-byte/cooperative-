@@ -1,0 +1,14 @@
+<div class="hero">
+  <div class="hero-inner">
+    <h1>{{ block.title }}</h1>
+    <p>{{ block.subtitle }}</p>
+    <div class="hero-ctas">
+      {% for btn in block.content.buttons %}
+        <a class="btn btn-{{ btn.style|default:'primary' }}" href="{{ btn.url }}">{{ btn.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% for s in stats %}
+    <div class="stat-counter" data-target="{{ s.value }}">{{ s.value }}{{ s.display_suffix }} {{ s.label }}</div>
+  {% endfor %}
+</div>
