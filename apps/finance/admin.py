@@ -27,7 +27,7 @@ class TransactionAdmin(admin.ModelAdmin):
     readonly_fields = ('reference', 'created_at', 'completed_at')
     actions = ['approve_transactions']
 
-    @admin.action(permission='change')
+    @admin.action
     def approve_transactions(self, request, queryset):
         for txn in queryset.filter(status='PENDING'):
             txn.mark_success(approved_by=request.user)
