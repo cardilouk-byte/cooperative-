@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+venv/
+.env
+media/
+staticfiles/
+*.sqlite3
+_push_manifest.json
