@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="portal-grid">
+  <section class="welcome">
+    <h1>Bonjour, {{ user.get_short_name|default:user.username }} </h1>
+    <div class="balance-card glass">
+      <span>Solde disponible</span>
+      <strong class="counter" data-target="{{ total_balance }}">{{ total_balance }} HTG</strong>
+    </div>
+  </section>
+  <section class="accounts">
+    {% for a in accounts %}
+      <div class="account-card glass">
+        <h3>{{ a.account_type }}</h3><p class="num">{{ a.number }}</p>
+        <strong>{{ a.balance }} {{ a.currency }}</strong>
+      </div>
+    {% empty %}<p>Aucun compte actif. Contactez votre agence.</p>{% endfor %}
+  </section>
+  <section class="quick-actions">
+    <a class="btn btn-primary" href="{% url 'portal:transfer' %}">Transferer</a>
+    <a class="btn btn-accent" href="{% url 'portal:deposit' %}">Payer / Deposer</a>
+    <a class="btn btn-ghost" href="{% url 'portal:loan_request' %}">Demander un credit</a>
+    <a class="btn btn-ghost" href="{% url 'portal:statements' %}">Releves</a>
+    <a class="btn btn-ghost" href="{% url 'portal:security' %}">Securite</a>
+  </section>
+  <section class="txns">
+    <h2>Dernieres operations</h2>
+    <ul>{% for t in txns %}
+      <li class="{{ t.direction|lower }}">
+        <span>{{ t.get_type_display }}</span>
+        <span>{{ t.description }}</span>
+        <strong>{% if t.direction == 'IN' %}+{% else %}-{% endif %}{{ t.amount }} {{ t.currency }}</strong>
+        <time>{{ t.created_at|date:'d/m H:i' }}</time>
+      </li>
+    {% empty %}<li>Aucune operation.</li>{% endfor %}</ul>
+  </section>
+  {% if not has_2fa or not has_transaction_pin %}
+    <section class="security-alert glass">
+      Securite : activez la 2FA et definissez votre PIN de transaction.
+      <a href="{% url 'portal:security' %}">Gerer la securite</a>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

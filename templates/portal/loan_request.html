@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-card glass">
+  <h1>Demande de pret</h1>
+  <form method="post">{% csrf_token %}
+    <label>Produit
+      <select name="product">{% for p in products %}<option value="{{ p.pk }}">{{ p.name }} ({{ p.interest_rate }}%/an)</option>{% endfor %}</select>
+    </label>
+    <label>Montant (HTG) <input name="amount" type="number" step="0.01" required></label>
+    <label>Duree (mois) <input name="term" type="number" min="1" required></label>
+    <label>Objet <textarea name="purpose" rows="3"></textarea></label>
+    <button class="btn btn-primary">Soumettre</button>
+  </form>
+</div>
+{% endblock %}
