@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ page.seo_title|default:page.title }}{% endblock %}
+{% block meta_desc %}{{ page.seo_description }}{% endblock %}
+{% block content %}
+{% for block in blocks %}
+  <section class="block anim-{{ block.animation_type }} dir-{{ block.animation_direction }}"
+           style="--dur: {{ block.animation_duration_ms }}ms; --delay: {{ block.animation_delay_ms }}ms;
+                  {% if block.background_color %}background: {{ block.background_color }};{% endif %}
+                  {% if block.text_color %}color: {{ block.text_color }};{% endif %}">
+    {% if block.title %}<h2>{{ block.title }}</h2>{% endif %}
+    {% if block.subtitle %}<p class="lead">{{ block.subtitle }}</p>{% endif %}
+    {% if block.background_video %}
+      <video class="bg-video" autoplay muted loop playsinline><source src="{{ block.background_video.url }}"></video>
+    {% elif block.background_image %}
+      <div class="bg-image" style="background-image:url('{{ block.background_image.url }}')"></div>
+    {% endif %}
+    {% include 'website/blocks/'|add:block.block_type|add:'.html' ignore missing %}
+  </section>
+{% endfor %}
+{% endblock %}

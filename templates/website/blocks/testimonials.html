@@ -1,0 +1,4 @@
+<div class="testimonials">
+  {% for t in testimonials %}<blockquote class="glass">"{{ t.quote }}"
+    <footer>{{ t.member_name }}{% if t.role %}, {{ t.role }}{% endif %}</footer></blockquote>{% endfor %}
+</div>

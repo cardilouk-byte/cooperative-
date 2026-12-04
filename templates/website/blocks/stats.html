@@ -1,0 +1,6 @@
+<div class="stats-grid">
+  {% for s in stats %}
+    <div class="stat-card glass"><strong class="counter" data-target="{{ s.value }}">0</strong>
+      <span>{{ s.value }}{{ s.display_suffix }} - {{ s.label }}</span></div>
+  {% endfor %}
+</div>

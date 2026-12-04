@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<article class="block">
+  <h1>{{ item.title }}</h1>
+  <time>{{ item.published_at|date:'d/m/Y' }}</time>
+  {% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}">{% endif %}
+  <div>{{ item.body|linebreaks }}</div>
+</article>
+{% endblock %}
